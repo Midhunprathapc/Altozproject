@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <style>
+        body { margin: 0; font-family: Arial; background-color: #5d93ff; }
+        nav { background-color: #333; padding: 10px; display: flex; gap: 15px; }
+        nav a { color: #ccc; text-decoration: none; }
+        .container { display: flex; justify-content: center; align-items: center; height: 90vh; }
+        .card { background: white; padding: 30px; border-radius: 10px; width: 350px; text-align: center; }
+        input, select { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        button { background-color: #f8f9fa; padding: 10px 20px; cursor: pointer; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'show_details' %}">Show Student Details</a>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Edit Student</h2>
+            <form action="{% url 'edit' student.id %}" method="post">
+                {% csrf_token %}
+                
+                <input type="text" name="name" value="{{ student.student_name }}">
+                
+                <input type="text" name="address" value="{{ student.student_address }}">
+                
+                <input type="number" name="age" value="{{ student.student_age }}">
+                
+                <input type="date" name="date" value="{{ student.joining_date|date:'Y-m-d' }}">
+
+                <select name="sel_course">
+                    {% for c in course %}
+                        <option value="{{ c.id }}" {% if c.id == student.course.id %}selected{% endif %}>
+                            {{ c.course_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Update Details</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
